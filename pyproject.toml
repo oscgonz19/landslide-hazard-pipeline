@@ -1,0 +1,95 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "road-corridor-landslide-hazard-engine"
+version = "1.0.0"
+description = "End-to-end geotechnical hazard analysis pipeline for mountain road infrastructure"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+keywords = [
+    "geospatial",
+    "landslide",
+    "hazard",
+    "geotechnical",
+    "gis",
+    "interpolation",
+    "idw",
+    "voronoi",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+
+dependencies = [
+    "geopandas>=0.12.0",
+    "pandas>=1.5.0",
+    "numpy>=1.23.0",
+    "scipy>=1.9.0",
+    "shapely>=2.0.0",
+    "rasterio>=1.3.0",
+    "matplotlib>=3.6.0",
+    "pyyaml>=6.0",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dashboard = [
+    "streamlit>=1.25.0",
+    "streamlit-folium>=0.13.0",
+    "folium>=0.14.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "ruff>=0.0.280",
+    "mypy>=1.0.0",
+]
+all = [
+    "road-corridor-landslide-hazard-engine[dashboard,dev]",
+]
+
+[project.scripts]
+hazard-engine = "cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/road-corridor-landslide-hazard-engine"
+Repository = "https://github.com/yourusername/road-corridor-landslide-hazard-engine"
+Documentation = "https://github.com/yourusername/road-corridor-landslide-hazard-engine#readme"
+
+[tool.setuptools.packages.find]
+include = ["hazard_engine*", "cli*", "app*", "data*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --cov=hazard_engine --cov-report=term-missing"

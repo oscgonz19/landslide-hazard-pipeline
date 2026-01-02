@@ -1,0 +1,51 @@
+# Site Configuration Template
+# Copy this file and customize for your project
+
+# Site identification
+site_name: "My Road Project"
+site_description: "Landslide hazard analysis for mountain road corridor"
+region: "Andean Region"
+country: "Colombia"
+
+# Coordinate Reference System
+# Auto-detects UTM zone if not specified
+# Common options:
+#   32618 - UTM Zone 18N (Ecuador, Colombia north)
+#   32718 - UTM Zone 18S (Peru, Bolivia)
+#   9377  - MAGNA-SIRGAS Colombia Origen Único
+target_epsg: 32618
+
+# Interpolation parameters
+buffer_distance: 100.0    # Buffer around corridor (meters)
+raster_resolution: 5.0    # Raster pixel size (meters)
+idw_power: 2.0            # IDW distance exponent (2 = inverse square)
+idw_neighbors: 10         # Number of neighbors for IDW
+
+# Input field mapping
+# The engine searches these field names in order
+fs_field: "FS_min"
+id_field_candidates:
+  - "ID"
+  - "point_id"
+  - "Sondeo"
+  - "SONDEO"
+  - "fid"
+  - "FID"
+  - "OBJECTID"
+
+name_field_candidates:
+  - "Name"
+  - "name"
+  - "NAME"
+  - "Name_2"
+  - "SONDEO"
+
+# Corridor definitions
+# Map corridor names to their geometry files
+corridors:
+  "Main Road": "data/corridors/main_road.gpkg"
+  "Secondary Road": "data/corridors/secondary.gpkg"
+
+# Output settings
+output_dir: "outputs"
+date_format: "%Y-%m-%d"
