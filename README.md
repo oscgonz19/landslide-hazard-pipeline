@@ -205,7 +205,7 @@ Standard Voronoi tessellation produces infinite (unbounded) cells at boundaries.
 
 ## Author
 
-**[Your Name]** — Geologist transitioning to Geospatial AI / Risk Engineering
+**Oscar Antonio Gonzalez G.** — Geologist transitioning to Geospatial AI / Risk Engineering
 
 - Background: Geological fieldwork, slope stability analysis, GIS
 - Focus: Automating geoscience workflows with Python and cloud computing
